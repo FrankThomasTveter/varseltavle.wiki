@@ -113,6 +113,6 @@ The database JSON file on the server contains a list of the extreme model values
         {
           ...
 
-The server filters the model fields and reports highest values according to predefined criteria. For instance the 100% value is the highest value (`max`), while `f98` is the 98% value and the 100km2 area with the highest values are all above the 'a100' value. A typical filter is a polygon covering a specific geographic region.
+The server filters the model fields and reports highest values according to predefined criteria. For instance the 100% value is the highest value (`max`), while `f98` is the 98% value and the 100km2 area with the highest values are all above the `a100` value. A typical filter is a polygon covering a specific geographic region.
 
 Note that the database file does not include thresholds. These are defined in the client setup file.
