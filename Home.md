@@ -50,7 +50,7 @@ You may create or edit icons using common software like `inkscape`.
       sudo apt-get update
       sudo apt-get install inkscape
 
-The current icons are located on [github:src/svg](https://github.com/FrankThomasTveter/varseltavle/src/svg).
+The current icons are located on [github:src/svg](https://github.com/FrankThomasTveter/varseltavle/tree/master/src/svg).
 You may download an svg-file from the github repo like this:
 
       sudo apt-get install wget
