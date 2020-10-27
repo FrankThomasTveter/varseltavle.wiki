@@ -1,38 +1,118 @@
 # VARSELTAVLE
 
-The "varseltavle" (warning board) is the react client that displays weather warnings from meterological models. The weather warnings are loaded from the server and are on the form:
+The [varseltavle](https://projects.met.no/alarm/demo) (warning board) is a client that shows a summary of flagged extreme values in a database JSON file created from filtering weather model fields at the Norwegian Meteorological Institute.
+## Client setup file
+The [client setup json file](https://projects.met.no/alarm/demo/def/defaults.json) contains the threshold-, color-, key- and icon-definitions for the client.
+
       {
-         "data" : [
-            {
-               "level" : "-1",
-               "Unit" : "Centimeter per time",
-               "Partner" : "MetNo",
-               "Type" : "Fiskebank",
-               "minlon" : "10.18692565",
-               "day" : "+1",
-               "Phenomenon" : "Ising på skip",
-               "minlat" : "66.64172806",
-               "Model" : "VIcoarse",
-               "dtg" : "2020-09-21_03",
-               "f90" : ".0",
-               "maxlat" : "66.64172806",
-               "a100" : ".0",
-               "Region" : "Røstbanken",
-               "a400" : ".0",
-               "Variable" : "VsIce",
-               "lead" : "+15",
-               "date" : "2020-09-21",
-               "f98" : ".0",
-               "maxlon" : "10.18692565",
-               "Issued" : "2020-09-20_12-00-00.000Z",
-               "Method" : "mb0",
-               "f70" : ".0",
-               "f95" : ".0",
-               "a1000" : ".0",
-               "max" : ".0"
-            },
-            {
-               "Phenomenon" : "Ising på skip",
-               "day" : "+1",
-               "Unit" : "Centimeter per time",
-               "level" : "-1",
+       "thrs":{
+        "Phenomenon":{
+            "Polare lavtrykk":{"lat":"maxlat","lon":"maxlon", "key":"a100", ">": [0.0,0.05] },
+            "Regn":{"Duration":{"6t" :{"lat":"maxlat","lon":"maxlon", "key":"a100", ">": [0,5,10,25] },
+                                            "12t" :{"lat":"maxlat","lon":"maxlon", "key":"a100", ">": [0,5,10,25] },
+                                            "24t" :{"lat":"maxlat","lon":"maxlon", "key":"a100", ">": [0,5,10,25] }}},
+      ...
+      },
+      "colors":{
+        "background":["lightgreen","rgb(110,150,230)","rgb(200,110,230)","rgb(240,140,190)"],
+        "foreground":["rgb(  0,  0,  0)","rgb(  0,  0,  0)","rgb(255,255,255)","white"]
+      },
+      "other":[
+        ...
+      ],  
+      ...
+      "svg":{"key":"Phenomenon","svgs":{
+             "Polare lavtrykk":"<svg id=\"svg8\" version=\"1.1\" ...
+      }
+
+## Icons and react-leaflet
+
+The client uses icons in a react-leaflet map:
+
+      import L from 'leaflet';
+      import 'leaflet/dist/leaflet.css';
+      import { Map, Marker } from 'react-leaflet';
+      ...
+      var size=50;
+      var flagIcon = new  L.divIcon({iconSize: [size, size], html:svgstr, className:'dummy'});
+      ...
+      <Marker icon={flagIcon} ...>
+
+where `svgstr` contains the svg-string from the setup file.
+
+## Editing icons
+
+The icons are defined in the client setup file.
+Download, edit, and upload the client setup-file using `Settings->Save/Load setup->Browse`.
+
+You may create or edit icons using common software like `inkscape`.
+
+      sudo apt-get update
+      sudo apt-get install inkscape
+
+The current icons are located on [github:src/svg](https://github.com/FrankThomasTveter/varseltavle/src/svg).
+You may download an svg-file from the github repo like this:
+
+      sudo apt-get install wget
+      wget https://raw.githubusercontent.com/FrankThomasTveter/varseltavle/master/src/svg/Skogbrann.svg
+
+Open an icon-svg-file in `inkscape`.
+
+      inkscape Skogbrann.svg
+
+Remember that the "fill color" will be replaced with the background color while the "stroke color" will be replaced by the foreground color in the setup file. Make your changes to the icon and save your file as "Plain svg" in `inkscape`:
+
+      File->Save As->"Plain SVG(*.svg)"->SAVE
+
+Extract the setup-file input by running the extract.pl script on your svg-file:
+
+      wget https://raw.githubusercontent.com/FrankThomasTveter/varseltavle/master/src/svg/extract.pl
+      ./extract.pl Skogbrann.svg
+
+Finally paste the input into the setup-file with your favorite editor:
+
+       "svg":{ "key":{...}, "svgs":{<insert here>} },
+
+Uploading your new setup-file to the client will not have any impact on the server.
+If your icon should be permanently located on the server you must contact the varseltavle project team. 
+
+
+## The database JSON file
+The database JSON file on the server contains a list of the extreme model values within predefined polygons and typically looks like this:
+
+      {
+       "data" : [
+        {
+         "Type" : "Fiskebank",
+         "maxlon" : "9.19999981",
+         "f95" : "20.41350565",
+         "a400" : "20.55524448",
+         "minlat" : "65.00000000",
+         "lead" : "+29",
+         "Model" : "EC1h",
+         "Method" : "mb0",
+         "Variable" : "Wind10m",
+         "f90" : "20.27234745",
+         "Issued" : "2020-09-20_00-00-00.000Z",
+         "f70" : "19.63883018",
+         "level" : "-1",
+         "Phenomenon" : "Middelvind",
+         "Unit" : "Meter per sekund",
+         "day" : "+0",
+         "minlon" : "11.19999981",
+         "maxlat" : "64.30000305",
+         "max" : "20.92777824",
+         "f98" : "20.60300613",
+         "dtg" : "2020-09-21_05",
+         "Partner" : "MetNo",
+         "Region" : "Haltenbanken",
+         "a1000" : "20.38711944",
+         "a100" : "20.80790606",
+         "date" : "2020-09-21"
+        },
+        {
+          ...
+
+The server filters the model fields and reports highest values according to predefined criteria. For instance the 100% value is the highest value (`max`), while `f98` is the 98% value and the 100km2 area with the highest values are all above the 'a100' value. A typical filter is a polygon covering a specific geographic region.
+
+Note that the database file does not include thresholds. These are defined in the client setup file.
