@@ -1,6 +1,7 @@
 # VARSELTAVLE
 
 The [varseltavle](https://projects.met.no/alarm/demo) (warning board) is a client that shows a summary of flagged extreme values in a database JSON file created from filtering weather model fields at the Norwegian Meteorological Institute.
+
 ## Client setup file
 The [client setup json file](https://projects.met.no/alarm/demo/def/defaults.json) contains the threshold-, color-, key- and icon-definitions for the client.
 
@@ -116,3 +117,48 @@ The database JSON file on the server contains a list of the extreme model values
 The server filters the model fields and reports highest values according to predefined criteria. For instance the 100% value is the highest value (`max`), while `f98` is the 98% value and the 100km2 area with the highest values are all above the `a100` value. A typical filter is a polygon covering a specific geographic region.
 
 Note that the database file does not include thresholds. These are defined in the client setup file.
+
+## Installing the client
+To install the client you need to download the code from the git repository, and some test data from the alarm-server.
+Download the code:
+
+      git clone https://github.com/FrankThomasTveter/varseltavle
+
+Download some test data:
+
+      wget -r --no-parent -nH https://projects.met.no/alarm/data
+      wget -r --no-parent -nH https://projects.met.no/alarm/summary
+      wget -r --no-parent -nH https://projects.met.no/alarm/summary_avkroker
+      wget -r --no-parent -nH https://projects.met.no/alarm/summary_broer
+      wget -r --no-parent -nH https://projects.met.no/alarm/summary_efisot
+      wget -r --no-parent -nH https://projects.met.no/alarm/summary_fjelloverganger
+      wget -r --no-parent -nH https://projects.met.no/alarm/summary_kommuner
+      wget -r --no-parent -nH https://projects.met.no/alarm/summary_stasjoner
+
+Now move your test data to your code:
+
+      mv alarm/data varseltavle/public/
+      mv alarm/summary* varseltavle/public/
+
+Install `npm` and `git` if it is not already installed:
+
+      sudo apt install npm git
+
+Start the development server:
+
+      cd varseltavle/
+      npm start
+
+When you have made your changes, you should upload them to the git-server:
+      
+      git pull
+      git status
+      git add --all
+      git commit -m "I made some changes..."
+      git push origin master # this only works if you have been invited...
+
+
+
+      
+
+
