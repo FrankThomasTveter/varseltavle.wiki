@@ -118,7 +118,7 @@ The server filters the model fields and reports highest values according to pred
 
 Note that the database file does not include thresholds. These are defined in the client setup file.
 
-## Installing the client development server
+## Installing the client development server (ubuntu)
 
 First make sure you have basic tools installed.
 
