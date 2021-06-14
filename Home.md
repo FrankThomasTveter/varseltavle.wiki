@@ -190,9 +190,10 @@ Finally log onto `projects.met.no` and install your build, `build.tar`.
 
      ssh user@projects.met.no
      cd /var/www/alarm
+     # rm *.js; tar xvf ~/build.tar
      tar xvf ~/build.tar
 
-Next you need to check if everything is ok. 
+Next you need to check if everything is ok.
 
 If the page does not load properly, you should press "shift" + <reload icon> 
 on the browser to make sure you are not using cached code. If the problem persists,
