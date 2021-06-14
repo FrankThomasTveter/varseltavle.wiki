@@ -185,6 +185,9 @@ Make sure the file was successfully transferred (no disk-quota errors).
 If you run into disk quota errors you need to log onto `projects.met.no` and clean up the home directory.
 It you still get disk-quota errors when transferring the build-file, 
 you should verify that the build-file only contains code and no test-data.
+Use `tar tvf` to see content of a tar-file.
+
+      tar tvf varseltavle/build.tar
 
 Finally log onto `projects.met.no` and install your build, `build.tar`.
 
@@ -195,7 +198,7 @@ Finally log onto `projects.met.no` and install your build, `build.tar`.
 
 Next you need to check if everything is ok.
 
-If the page does not load properly, you should press "shift" + <reload icon> 
+If the page does not load properly, you should press "shift" + [reload icon] 
 on the browser to make sure you are not using cached code. If the problem persists,
 make sure the files in `/var/www/alarm` match the build files in `varseltavle/build`,
 rebuild and reload if necessary. If the problem persists, call someone.
