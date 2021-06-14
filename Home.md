@@ -167,5 +167,34 @@ When you are happy with your changes, you should upload them to the git-server:
 
 Remember to tell the others that you have uploaded changes to git. :-)
       
+## Updating the operational server
 
+Build a release based on the changes you made to the development server.
 
+     cd varseltavle/
+     npm run build
+     cd build
+     tar cvf ../build.tar *.json def fonts images static textures favicon.ico index.html
+     cd ..
+
+Move the `build.tar` file to projects.met.no/alarm (you need special permission to do this).
+
+     scp build.tar user@projects.met.no:/var/www/alarm
+
+Make sure the file was successfully transferred (no disk-quota errors).
+If you run into disk quota errors you need to log onto `projects.met.no` and clean up the home directory.
+It you still get disk-quota errors when transferring the build-file, 
+you should verify that the build-file only contains code and no test-data.
+
+Finally log onto `projects.met.no` and install your build, `build.tar`.
+
+     ssh user@projects.met.no
+     cd /var/www/alarm
+     tar xvf ~/build.tar
+
+Next you need to check if everything is ok. 
+
+If the page does not load properly, you should press "shift" + <reload icon> 
+on the browser to make sure you are not using cached code. If the problem persists,
+make sure the files in `/var/www/alarm` match the build files in `varseltavle/build`,
+rebuild and reload if necessary. If the problem persists, call someone.
