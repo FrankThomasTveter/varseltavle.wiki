@@ -118,9 +118,14 @@ The server filters the model fields and reports highest values according to pred
 
 Note that the database file does not include thresholds. These are defined in the client setup file.
 
-## Installing the client
-To install the client you need to download the code from the git repository, and some test data from the alarm-server.
-Download the code:
+## Installing the client development server
+
+First make sure you have basic tools installed.
+
+      sudo apt-get install -y git npm emacs
+
+To install the varseltavle-client you need to download the client code from the git repository, 
+and some test data from the alarm-server. Download the code:
 
       git clone https://github.com/FrankThomasTveter/varseltavle
 
@@ -140,16 +145,19 @@ Now move your test data to your code:
       mv alarm/data varseltavle/public/
       mv alarm/summary* varseltavle/public/
 
-Install `npm` and `git` if it is not already installed:
 
-      sudo apt install npm git
+## Running the client development server
 
-Start the development server:
+Start the development server.
 
       cd varseltavle/
       npm start
 
-When you have made your changes, you should upload them to the git-server:
+A common task is to edit the `defaults.json` setup file. The development server will update automatically as soon as you save your changes.
+
+      emacs public/def/defaults.json
+
+When you are happy with your changes, you should upload them to the git-server:
       
       git pull
       git status
@@ -157,8 +165,7 @@ When you have made your changes, you should upload them to the git-server:
       git commit -m "I made some changes..."
       git push origin master # this only works if you have been invited...
 
-
-
+Remember to tell the others that you have uploaded changes to git. :-)
       
 
 
