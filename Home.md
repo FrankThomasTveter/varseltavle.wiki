@@ -177,7 +177,7 @@ Build a release based on the changes you made to the development server.
      cd varseltavle/
      npm run build
      cd build
-     tar cvf ../build.tar *.json def fonts images static textures favicon.ico index.html
+     tar cvf ../build.tar *.js *.json def fonts images static textures favicon.ico index.html
      cd ..
 
 Move the `build.tar` file to projects.met.no/alarm (you need special permission to do this).
