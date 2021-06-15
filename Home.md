@@ -182,7 +182,7 @@ Build a release based on the changes you made to the development server.
 
 Move the `build.tar` file to projects.met.no/alarm (you need special permission to do this).
 
-     scp build.tar user@projects.met.no:/var/www/alarm
+     scp build.tar franktt@projects.met.no:
 
 Make sure the file was successfully transferred (no disk-quota errors).
 If you run into disk quota errors you need to log onto `projects.met.no` and clean up the home directory.
@@ -194,7 +194,7 @@ Use `tar tvf` to see content of a tar-file.
 
 Finally log onto `projects.met.no` and install your build, `build.tar`.
 
-     ssh user@projects.met.no
+     ssh franktt@projects.met.no
      cd /var/www/alarm
      # rm *.js; tar xvf ~/build.tar
      tar xvf ~/build.tar
