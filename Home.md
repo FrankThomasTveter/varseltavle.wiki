@@ -144,6 +144,8 @@ Now move your test data to your code:
 
       mv alarm/data varseltavle/public/
       mv alarm/summary* varseltavle/public/
+      mv varseltavle/public/data .
+      ln -sf data varseltavle/public/.
 
 
 ## Running the client development server
